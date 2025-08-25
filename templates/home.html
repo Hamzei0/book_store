@@ -1,0 +1,20 @@
+{% extends '_base.html' %}
+
+{% block page_title %}
+  Home Page
+{% endblock %}
+
+{% block content %}
+  <h1>Home Page</h1>
+  {% if user.is_authenticated %}
+    <p>
+      welcome {{ user.username }} ||<form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Log Out</button>
+      </form>
+      <a href="{% url 'password_change' %}">password change</a>
+    </p>
+  {% else %}
+    <a href="{% url 'login' %}">Log In</a> || <a href="{% url 'signup' %}">Sign Up</a>
+  {% endif %}
+{% endblock %}
